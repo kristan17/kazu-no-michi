@@ -1,0 +1,114 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Бесплатный тренажёр японских чисел и счётных суффиксов: конвертер, правила, карточки, практика и работа над ошибками."><meta name="theme-color" content="#1a3b3d"><title>数の道 — Путь чисел | Японские числа и счётные суффиксы</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body data-s="conv">
+<div class="app">
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">数</div><div><div class="title" lang="ja">数の道</div><p class="subtitle">Путь чисел · японский счёт</p></div></div><div class="header-right"><div class="goal"><span>Цель на сегодня</span><strong id="gt">0/20</strong><div class="bar" role="progressbar" aria-label="Дневная цель" aria-valuemin="0" aria-valuemax="20"><i id="gb"></i></div></div><button class="icon-button" id="theme" aria-label="Переключить тему" title="Переключить тему">☾</button></div></header>
+<div class="hero"><div><div class="eyebrow">日本語 · Учимся на практике</div><h1>Считай по-японски.</h1><p>От первых чисел до миллионов, от одного яблока до десяти книг. Разберись в системе и закрепи её в тренировках.</p></div><div class="hero-art" lang="ja" aria-hidden="true"><span>一</span><span>万</span><span>本</span><span>人</span></div></div>
+<nav class="tabs" id="nav" aria-label="Разделы"><button data-p="conv" class="on"><b>数</b>Конвертер</button><button data-p="train"><b>練</b>Тренажёр</button><button data-p="counters"><b>助</b>Суффиксы</button><button data-p="cards"><b>札</b>Карточки</button><button data-p="rules"><b>法</b>Правила</button></nav>
+<main>
+<section id="conv"><div class="section-heading"><div><div class="eyebrow">01 / 数字</div><h2>Конвертер чисел</h2><p>Увидь, из каких частей складывается чтение.</p></div></div><div class="layout">
+<div class="disp"><span class="lb">Введите число</span><input type="text" class="n" id="inp" inputmode="numeric" value="199999" maxlength="24" aria-label="Число"><div class="ex" id="exs"></div><div class="note">Японские числа группируются по четыре цифры: <b>万 · 億 · 兆</b>. Попробуй 10 000 или 199 999.</div><p class="tiny">Целые числа от 0 до 9 999 999 999 999 999.</p></div>
+<div class="res" id="res" aria-live="polite"></div></div>
+</section>
+<section id="train" class="hide"><div class="section-heading"><div><div class="eyebrow">02 / 練習</div><h2>Тренажёр чисел</h2><p>Три режима: узнавание, понимание и ввод ответа.</p></div></div><div class="card">
+<div class="seg" id="modes"><button data-m="read" class="on">Число → чтение</button><button data-m="num">Чтение → число</button><button data-m="type">Ввод ромадзи</button></div>
+<div class="ctl"><label>Сложность <select id="lv"></select></label><label><input type="checkbox" id="rv"> только ошибки (<span id="mc">0</span>)</label></div>
+<div class="st"><span>Счёт<b id="sc">0/0</b></span><span>Серия<b id="sk">0</b></span><span>Рекорд<b id="bs">0</b></span></div>
+<div class="qb" id="q"></div></div></section>
+<section id="counters" class="hide"><div class="section-heading"><div><div class="eyebrow">03 / 助数詞</div><h2>Счётные суффиксы</h2><p>Научись выбирать нужный счётчик и произносить его правильно.</p></div></div><div class="counter-top"><div class="seg" id="counter-modes"><button class="on" data-cmode="learn">Справочник</button><button data-cmode="quiz">Практика</button></div><span class="progress-pill" id="counter-progress">0 выучено</span></div><div id="counter-learn"><div class="counter-mobile"><label class="lb" for="counter-select">Выбрать счётчик</label><select id="counter-select"></select></div><div class="counter-layout"><aside class="counter-list" id="counter-list" aria-label="Счётные суффиксы"></aside><article class="panel" id="counter-detail"></article></div></div><div class="card counter-quiz hide" id="counter-practice"><div class="seg" id="quiz-modes"><button class="on" data-qmode="mix">Всё вместе</button><button data-qmode="choose">Выбор суффикса</button><button data-qmode="read">Чтение</button></div><div class="ctl"><label>Счётчики <select id="quiz-scope"><option value="all">Все</option><option value="current">Выбранный</option></select></label><label><input id="counter-errors" type="checkbox"> Только ошибки (<span id="counter-error-count">0</span>)</label></div><div class="st"><span>Счёт<b id="counter-score">0/0</b></span><span>Серия<b id="counter-streak">0</b></span><span>Рекорд<b id="counter-best">0</b></span></div><div class="qb" id="counter-question"></div></div><div class="sources" id="counter-sources"></div></section>
+<section id="cards" class="hide"><div class="section-heading"><div><div class="eyebrow">04 / 暗記</div><h2>Карточки исключений</h2><p>Вспомни чтение и отметь то, что уже знаешь.</p></div></div>
+<p class="hint">Выучено <b id="fk">0</b> · нажмите на карточку, чтобы перевернуть</p>
+<div class="fc" id="fc" tabindex="0" role="button" aria-label="Перевернуть карточку"></div><div id="fbt"></div></section>
+<section id="rules" class="hide"><div class="section-heading"><div><div class="eyebrow">05 / 仕組み</div><h2>Как устроен японский счёт</h2><p>Шесть коротких правил, никаких лишних терминов.</p></div></div><div class="rules-grid">
+<details open><summary>1. Считаем по 4 цифры</summary><p>В японском разряды идут не по три (тысяча, миллион), а по <b>четыре</b>: 万 = 10⁴, 億 = 10⁸, 兆 = 10¹². Режьте число справа по 4 цифры и читайте каждый блок как 1–9999.</p><p><b>199999</b> → 19 | 9999 → 19万 9999 → <b>じゅうきゅうまん きゅうせん きゅうひゃく きゅうじゅうきゅう</b></p></details>
+<details><summary>2. Базовые 0–10</summary><div class="tw"><table><tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>ぜろ·れい</td><td>いち</td><td>に</td><td>さん</td><td>よん</td><td>ご</td></tr><tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td></td></tr><tr><td>ろく</td><td>なな</td><td>はち</td><td>きゅう</td><td>じゅう</td><td></td></tr></table></div><p>4, 7, 9 в числах читаем よん, なな, きゅう. Чтения し, しち, く встречаются в датах и счёте.</p></details>
+<details><summary>3. Как строятся 11–9999</summary><ul><li>Десятки — «цифра × 10»: 20 = に·じゅう, 35 = さん·じゅう·ご.</li><li>Сотни: 200 = に·ひゃく; тысячи: 2000 = に·せん.</li><li>Единицу перед 十, 百, 千 не произносят: 10 = じゅう, 100 = ひゃく, 1000 = せん.</li></ul></details>
+<details><summary>4. Исключения</summary><div class="tw"><table><tr><th>Число</th><th>Чтение</th><th>Причина</th></tr><tr><td>300</td><td>さんびゃく</td><td>h → b</td></tr><tr><td>600</td><td>ろっぴゃく</td><td>удвоение + p</td></tr><tr><td>800</td><td>はっぴゃく</td><td>удвоение + p</td></tr><tr><td>3000</td><td>さんぜん</td><td>s → z</td></tr><tr><td>8000</td><td>はっせん</td><td>удвоение</td></tr><tr><td>1 兆</td><td>いっちょう</td><td>1, 8, 10 + 兆</td></tr></table></div></details>
+<details><summary>5. 万, 億, 兆 и обязательное いち</summary><ul><li>Перед 万/億/兆 единицу <b>всегда</b> произносят: 10 000 = いちまん, 10⁸ = いちおく.</li><li>1000 万 = いっせんまん (а не せんまん).</li><li>Нулевые блоки пропускаются: 100 000 000 = いちおく.</li></ul></details>
+<details><summary>6. Мнемоника</summary><ul><li>«3-6-8» — три капризные сотни: さんびゃく, ろっぴゃく, はっぴゃく.</li><li>«3-8» — две капризные тысячи: さんぜん, はっせん.</li><li>Читаем слева направо: «19 万 — 9 тысяч 9 сотен 9 десятков 9».</li></ul></details>
+</div><p class="ro" style="margin:18px 0 8px">Попробовать в конвертере:</p><div class="ex" id="ex2"></div>
+</section>
+</main><footer class="footer"><span>数の道 · Бесплатный учебный тренажёр</span><span>Прогресс сохраняется в этом браузере · Без регистрации</span></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const S={g:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const D=[["零","ぜろ","zero"],["一","いち","ichi"],["二","に","ni"],["三","さん","san"],["四","よん","yon"],["五","ご","go"],["六","ろく","roku"],["七","なな","nana"],["八","はち","hachi"],["九","きゅう","kyuu"]];
+const U=[0,{k:"万",h:"まん",r:"man",u:1},{k:"億",h:"おく",r:"oku",u:1},{k:"兆",h:"ちょう",r:"chou",u:1}];
+const tk=d=>({k:D[d][0],h:D[d][1],r:D[d][2]});
+function grp(v){const o=[],th=v/1000|0,h=v/100%10|0,t=v/10%10|0,e=v%10;
+ if(th){if(th==1)o.push({k:"千",h:"せん",r:"sen"});else if(th==3)o.push({k:"三千",h:"さんぜん",r:"sanzen",x:1});else if(th==8)o.push({k:"八千",h:"はっせん",r:"hassen",x:1});else o.push({k:D[th][0]+"千",h:D[th][1]+"せん",r:D[th][2]+"sen"})}
+ if(h){if(h==1)o.push({k:"百",h:"ひゃく",r:"hyaku"});else if(h==3)o.push({k:"三百",h:"さんびゃく",r:"sanbyaku",x:1});else if(h==6)o.push({k:"六百",h:"ろっぴゃく",r:"roppyaku",x:1});else if(h==8)o.push({k:"八百",h:"はっぴゃく",r:"happyaku",x:1});else o.push({k:D[h][0]+"百",h:D[h][1]+"ひゃく",r:D[h][2]+"hyaku"})}
+ if(t){if(t>1)o.push(tk(t));o.push({k:"十",h:"じゅう",r:"juu"})}
+ if(e)o.push(tk(e));return o}
+function build(s){s=s.replace(/^0+/,"");if(!s)return[{t:[tk(0)],lab:"0"}];while(s.length%4)s="0"+s;
+ const ch=s.match(/\d{4}/g),L=ch.length,g=[];
+ ch.forEach((c,i)=>{const idx=L-1-i,v=+c;if(!v)return;let t;
+  if(idx&&v==1)t=[Object.assign(tk(1),{x:1})];else if(idx&&v==1000)t=[{k:"一千",h:"いっせん",r:"issen",x:1}];else t=grp(v);
+  if(idx==3){const l=t[t.length-1];if(l.h=="いち"){l.h="いっ";l.r="it";l.x=1}else if(l.h=="はち"){l.h="はっ";l.r="hat";l.x=1}else if(l.h=="じゅう"){l.h="じゅっ";l.r="jut";l.x=1}}
+  if(idx)t.push(U[idx]);g.push({t,lab:v+(idx?U[idx].k:"")})});return g}
+const J=(g,f,sp)=>g.map(x=>x.t.map(f).join("")).join(sp);
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+function info(s){const g=build(s);return{g,k:J(g,t=>t.k,""),h:J(g,t=>t.h," "),r:J(g,t=>t.r," "),hs:J(g,t=>t.h,"")}}
+const chips=g=>'<div class="gr">'+g.map(x=>'<div><div class="gl">'+x.lab+'</div><div class="cs">'+x.t.map(t=>'<span class="chip '+(t.x?"x":"")+(t.u?"u":"")+'"><b>'+t.k+'</b><i>'+t.h+'</i></span>').join("")+'</div></div>').join("")+'</div>';
+function say(t){try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)throw Error();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.85;const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith("ja"));if(voice)u.voice=voice;u.onerror=()=>toast("Японская озвучка в этом браузере недоступна.");speechSynthesis.speak(u)}catch(e){toast("Японская озвучка в этом браузере недоступна.")}}
+const P=["conv","train","counters","cards","rules"];
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>(x.classList.toggle("on",x==b),x.setAttribute("aria-current",x==b?"page":"false")));document.body.dataset.s=b.dataset.p;P.forEach(p=>$("#"+p).classList.toggle("hide",p!=b.dataset.p));if(b.dataset.p=="cards")fc();if(b.dataset.p=="counters")renderCounter();scrollTo({top:0,behavior:"instant"})});
+const go=p=>document.querySelector("[data-p="+p+"]").click();
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+function goal(inc){let g=S.g("jd",{});if(g.d!=today())g={d:today(),c:0};if(inc){g.c++;S.s("jd",g)}$("#gt").textContent=g.c+"/20";$("#gb").style.width=Math.min(100,g.c*5)+"%";$(".bar").setAttribute("aria-valuenow",Math.min(g.c,20))}
+/* converter */
+const EX=[10,230,800,9000,10000,199999,3600000,80000000,1000000000000];
+function exb(el){el.innerHTML=EX.map(n=>"<button>"+fmt(n)+"</button>").join("");el.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{$("#inp").value=EX[i];conv();go("conv")})}
+exb($("#exs"));exb($("#ex2"));
+let V=0,CUR=null;const cells=k=>[...k].map(c=>'<span class="gc">'+c+'</span>').join("");
+function conv(){const raw=$("#inp").value;const s=raw.replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296)).replace(/\D/g,"").slice(0,16);if(raw!==s)$("#inp").value=s;if(!s){$("#res").innerHTML='<p class="ro">Введите число</p>';return}
+ const o=info(s);CUR={s,o};
+ $("#res").innerHTML='<div class="tb"><button class="sm" onclick="say(CUR.o.hs)">🔊 Звук</button><button class="sm" onclick="V=!V;$(\'#kj\').classList.toggle(\'v\')">縦 Вертикально</button></div><div class="kw"><div class="kj g '+(V?"v":"")+'" id="kj">'+cells(o.k)+'</div></div><div class="kana">'+o.h+'</div><div class="ro">'+o.r+'</div>'+chips(o.g)+'<div class="lg">Терракотовые — особое чтение, зелёные — разрядные слова 万 億 兆. Блоки: '+o.g.map(x=>x.lab).join(" + ")+'</div>'}
+$("#inp").oninput=conv;conv();
+/* trainer */
+const LV=[{n:"1–9",d:1},{n:"до 99",d:2},{n:"до 999",d:3},{n:"до 9 999",d:4},{n:"до 999 999",d:6},{n:"до 99 999 999",d:8}];
+$("#lv").innerHTML=LV.map((l,i)=>'<option value="'+i+'">'+l.n+"</option>").join("");$("#lv").value=2;
+const T={m:"read",lv:2,ok:0,all:0,sk:0,best:S.g("jb",0),rv:0};
+const pool=()=>S.g("jm",[]);
+const rnd=()=>{if(T.rv){const p=pool();if(p.length)return p[Math.floor(Math.random()*p.length)]}const d=1+Math.floor(Math.random()*LV[T.lv].d),m=10**(d-1);return Math.floor(Math.random()*9*m)+m};
+function mut(n){const s=String(n);let i,c,k=0;do{i=Math.floor(Math.random()*s.length);c=Math.floor(Math.random()*10);k++}while((String(c)==s[i]||(i==0&&c==0))&&k<50);return +(s.slice(0,i)+c+s.slice(i+1))}
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const norm=t=>t.toLowerCase().replace(/[\s\-'’・]/g,"").replace(/ou|oo/g,"o").replace(/uu/g,"u");
+function stats(){$("#sc").textContent=T.ok+"/"+T.all;$("#sk").textContent=T.sk;$("#bs").textContent=T.best;$("#mc").textContent=pool().length}
+function ask(){if(T.rv&&!pool().length){T.done=1;$("#q").innerHTML='<div class="note">Ошибок для повторения пока нет. Сними галочку, чтобы продолжить обычную практику.</div>';stats();return}T.done=0;const n=rnd();T.n=n;const o=info(String(n));T.o=o;let h="";
+ if(T.m=="read")h='<div class="kj" style="font-family:Manrope;font-weight:700;letter-spacing:-.04em">'+fmt(n)+'</div><div class="ro">Как это читается?</div>';
+ if(T.m=="num")h='<div class="kana">'+o.h+'</div><div class="ro">'+o.r+'</div><button class="sm" style="margin-top:8px" onclick="say(T.o.hs)">🔊</button><div class="ro">Какое это число?</div>';
+ if(T.m=="type")h='<div class="kj" style="font-family:Manrope;font-weight:700;letter-spacing:-.04em">'+fmt(n)+'</div><div class="ro">Впишите чтение ромадзи (kyu = kyuu) или кану</div><input type="text" id="ti" autocomplete="off" autocapitalize="none"><button class="hk" id="ck">Проверить</button>';
+ if(T.m!="type"){const set=[n];let k=0;while(set.length<4&&k++<60){const m=mut(n);if(!set.includes(m)&&m>0)set.push(m)}
+  h+='<div class="opts">'+shuf(set).map(v=>{const w=info(String(v));return'<button class="opt" data-v="'+v+'">'+(T.m=="read"?w.h+"<small>"+w.r+"</small>":fmt(v))+"</button>"}).join("")+"</div>"}
+ $("#q").innerHTML=h+'<div id="fb"></div>';
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>fin(+b.dataset.v==n,b));
+ if(T.m=="type"){const ti=$("#ti"),f=()=>{if(T.done)return;const a=norm(ti.value);if(a)fin(a==norm(o.r)||a==norm(o.hs))};$("#ck").onclick=f;ti.onkeydown=e=>{if(e.key=="Enter")f()};ti.focus()}}
+function fin(ok,b){if(T.done)return;T.done=1;T.all++;goal(1);let p=pool();
+ if(ok){T.ok++;T.sk++;if(T.sk>T.best){T.best=T.sk;S.s("jb",T.best)}if(T.rv)p=p.filter(x=>x!=T.n)}else{T.sk=0;if(!p.includes(T.n))p.push(T.n);p=p.slice(-40)}
+ S.s("jm",p);
+ document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.v==T.n)x.classList.add("ok");else if(x==b)x.classList.add("no")});
+ const o=T.o;$("#fb").innerHTML='<div class="fb"><h3>'+(ok?"✓ Верно":"✗ Правильно так")+'</h3><b>'+fmt(T.n)+"</b> = "+o.k+" — "+o.h+' <span class="ro">('+o.r+")</span>"+chips(o.g)+'<button class="sm" onclick="say(T.o.hs)">🔊 Звук</button><br><button class="hk" id="nx">Дальше →</button></div>';
+ $("#nx").onclick=ask;$("#nx").focus();stats()}
+document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>{T.m=b.dataset.m;document.querySelectorAll("#modes button").forEach(x=>x.classList.toggle("on",x==b));ask()});
+$("#lv").onchange=e=>{T.lv=+e.target.value;ask()};$("#rv").onchange=e=>{T.rv=e.target.checked;ask()};
+document.addEventListener("keydown",e=>{if($("#train").classList.contains("hide")||["INPUT","SELECT","TEXTAREA","BUTTON"].includes(e.target.tagName))return;const i=+e.key-1;if(i>=0&&i<4&&!T.done){const b=document.querySelectorAll(".opt")[i];if(b)b.click()}});
+/* flashcards */
+const H={4:"よん — обычное чтение в числах; し встречается, например, в 四月 (しがつ)",7:"なな; しち легко спутать с いち",9:"きゅう; く — в особых счётах",100:"без いち",300:"h → b",600:"ろく → ろっ + p",800:"はち → はっ + p",1000:"без いち, но 1000万 = いっせんまん",3000:"s → z",8000:"はち → はっ",10000:"いち обязателен!",100000000:"一億 — いち обязателен",1000000000000:"1 + 兆 → удвоение"};
+let FQ=[],FI=0,FF=0;
+function fc(){const kn=S.g("jk",{});$("#fk").textContent=Object.values(kn).filter(x=>x).length+"/"+Object.keys(H).length;
+ if(FI>=FQ.length){FQ=shuf(Object.keys(H)).sort((a,b)=>(kn[a]?1:0)-(kn[b]?1:0));FI=0}
+ const n=FQ[FI],o=info(n);FF=0;
+ $("#fc").innerHTML='<div class="big">'+fmt(n)+'</div><div class="ro">Как читается?</div>';$("#fbt").innerHTML="";
+ $("#fc").onclick=()=>{if(FF)return;FF=1;$("#fc").innerHTML='<div class="kj">'+o.k+'</div><div class="kana">'+o.h+'</div><div class="ro">'+o.r+'</div><p style="margin:8px 0 0">'+H[n]+'</p>';say(o.hs);
+  $("#fbt").innerHTML='<button class="hk" id="fy">Знаю ✓</button> <button class="sm" id="fn" style="border-color:var(--ln);color:var(--ink);margin-left:8px">Повторить ↻</button>';
+  const m=v=>{const k=S.g("jk",{});k[n]=v;S.s("jk",k);FI++;fc()};$("#fy").onclick=()=>m(1);$("#fn").onclick=()=>m(0)}}
+goal();stats();ask();
+function toast(msg){const old=$(".toast");if(old)old.remove();const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),3000)}
+function setTheme(t){document.documentElement.dataset.theme=t;S.s("kzn_theme",t);$("#theme").textContent=t==="dark"?"☀":"☾";$("#theme").setAttribute("aria-label",t==="dark"?"Светлая тема":"Тёмная тема")}
+setTheme(S.g("kzn_theme","light"));$("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+$("#fc").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#fc").click()}};
+$("#nav button.on").setAttribute("aria-current","page");
+</script>
+<script src="counters.js"></script>
+<script src="counter-app.js"></script></body>
+</html>
