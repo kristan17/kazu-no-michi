@@ -14,7 +14,7 @@ html[data-theme=dark]{color-scheme:dark;--bg:#22292f;--paper:#2b343a;--surface:#
 
 /* Equal reading and input rows; kana labels in the counter picker. */
 #conv .layout{--number-size:clamp(31px,4vw,47px);--number-padding:12px}
-#conv .disp>.lb,#conv .result-label{min-height:20px;line-height:20px;margin:0 0 8px;padding:0;border:0}
+#conv .number-field>.lb,#conv .result-label{min-height:20px;line-height:20px;margin:0 0 8px;padding:0;border:0}
 #conv .res{padding-top:21px}
 #conv .n{font-size:var(--number-size);padding:var(--number-padding)}
 #conv .res .kw{display:flex;align-items:center;min-height:calc(var(--number-size)*1.16 + var(--number-padding)*2 + 2px);max-width:100%;margin:0}
@@ -31,4 +31,25 @@ html[data-theme=dark]{color-scheme:dark;--bg:#22292f;--paper:#2b343a;--surface:#
 .counter-symbol .symbol-kanji{font:700 33px/1 var(--jp)}
 .counter-symbol .symbol-reading{font:700 12px/1.2 var(--jp);color:var(--screen-muted)}
 @media (max-width:760px){#conv .res{padding-top:15px}#conv .disp{border-right:0;border-bottom:1px solid var(--line)}}
-@media (max-width:520px){#conv .layout{--number-size:36px;--number-padding:9px}#conv .res{padding-top:12px}#conv .disp>.lb,#conv .result-label{margin-bottom:5px}#conv .res .tb{margin-top:8px;justify-content:flex-start}#conv .res .gr{margin-top:10px}.counter-symbol .symbol-kanji{font-size:27px}.counter-symbol .symbol-reading{font-size:11px}.counter-symbol{gap:3px}}
+@media (max-width:520px){#conv .layout{--number-size:36px;--number-padding:9px}#conv .res{padding-top:12px}#conv .number-field>.lb,#conv .result-label{margin-bottom:5px}#conv .res .tb{margin-top:8px;justify-content:flex-start}#conv .res .gr{margin-top:10px}.counter-symbol .symbol-kanji{font-size:27px}.counter-symbol .symbol-reading{font-size:11px}.counter-symbol{gap:3px}}
+
+/* Mobile: place the answer immediately after the input, without examples in between. */
+@media (max-width:760px){
+  #conv .disp{display:contents}
+  #conv .number-field{order:1;padding:15px;background:var(--paper);min-width:0}
+  #conv .res{order:2;border-top:1px solid var(--line);border-bottom:1px solid var(--screen-line)}
+  #conv .number-examples{order:3;padding:13px 15px 15px;background:var(--paper);min-width:0}
+  #conv .number-field .input-tools{margin-bottom:0}
+  #conv .number-examples .ex{margin-bottom:0}
+}
+@media (max-width:520px){
+  #conv .number-field{padding:12px}
+  #conv .number-examples{padding:10px 12px 12px}
+  #conv .res .kw{min-height:44px}
+  #conv .res .tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #conv .res .tb .sm{padding:6px 3px;text-align:center;min-height:42px;font-size:11px}
+}
+@media (max-width:520px){
+  #conv .n,#conv .res .kj,#conv .res .kana,#conv .res .ro{text-align:center}
+  #conv .res .kw{justify-content:center}
+}
